@@ -1,0 +1,663 @@
+/*
+ * Pilgrimage App - Heritage & Culture Theme
+ * This file contains all the CSS for the entire application.
+ */
+
+/* ====================
+   1. Google Fonts
+   ==================== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap');
+
+/* ====================
+   2. Theme Variables & Global Styles
+   ==================== */
+:root {
+  /* Colors inspired by heritage and culture themes */
+  --saffron: #ff9933;
+  --maroon: #800000;
+  --sandstone: #d4a77e;
+  --dark-text: #333;
+  --light-text: #fcf8f3;
+  --bg-color: #fcf8f3;
+  --card-bg: #fff;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --error-red: #cc0000;
+
+  /* Fonts for a traditional yet modern feel */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans-serif: 'Lato', Arial, sans-serif;
+
+  /* Spacing system */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 48px;
+
+  /* Shadow styles */
+  --shadow-md: 0 4px 6px -1px var(--shadow-color), 0 2px 4px -1px var(--shadow-color);
+  --shadow-lg: 0 10px 15px -3px var(--shadow-color), 0 4px 6px -2px var(--shadow-color);
+}
+
+/* Base styles for the entire body */
+body {
+  font-family: var(--font-sans-serif);
+  color: var(--dark-text);
+  background-color: var(--bg-color);
+  margin: 0;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings with a serif font for elegance */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--maroon);
+  line-height: 1.2;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.5rem; }
+h3 { font-size: 2rem; }
+
+/* Link styling */
+a {
+  color: var(--saffron);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--maroon);
+}
+
+/* ====================
+   3. Layout and Utility Classes
+   ==================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.grid-2-col {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3-col {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text-center { text-align: center; }
+
+/* Buttons */
+.btn {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--saffron);
+  color: var(--light-text);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--maroon);
+  border: 2px solid var(--maroon);
+}
+
+.btn-danger {
+  background-color: var(--error-red);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Main content wrapper */
+main {
+  padding: var(--space-xl) 0;
+}
+
+/* ====================
+   4. Component-Specific Styling & Animations
+   ==================== */
+
+/* Header & Navigation */
+.header {
+  background-color: var(--sandstone);
+  padding: var(--space-md) 0;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo a {
+  font-size: 2rem;
+  color: var(--maroon);
+  transition: transform 0.3s ease;
+}
+
+.logo a:hover {
+  transform: rotate(-10deg);
+}
+
+.nav-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--space-md);
+}
+
+.nav-menu a {
+  font-weight: bold;
+  color: var(--maroon);
+}
+
+.nav-menu a:hover {
+  animation: pulse 0.5s ease-in-out;
+}
+
+/* Hero Banner */
+.hero-banner {
+  background: linear-gradient(135deg, var(--saffron), var(--maroon));
+  color: var(--light-text);
+  padding: var(--space-xl) 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://www.transparenttextures.com/patterns/brick-wall.png');
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* Card Component */
+.card {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  padding: var(--space-md);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  flex: 1;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--sandstone);
+  padding: var(--space-md) 0;
+  box-shadow: var(--shadow-md);
+  margin-top: var(--space-xl);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+/* ====================
+   5. Responsive Design
+   ==================== */
+.mobile-menu-icon {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--maroon);
+}
+
+.mobile-drawer {
+  background-color: var(--sandstone);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.mobile-drawer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer a {
+  padding: var(--space-md);
+  display: block;
+  font-weight: bold;
+}
+
+.mobile-drawer a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .hero-banner h1 {
+    font-size: 2rem;
+  }
+  .nav-menu, .lang-switcher {
+    display: none;
+  }
+  .mobile-menu-icon {
+    display: block;
+  }
+  .header-content {
+    flex-wrap: wrap;
+  }
+  .grid-2-col, .grid-3-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/*
+ * Pilgrimage App - Heritage & Culture Theme
+ * This file contains all the CSS for the entire application.
+ */
+
+/* ====================
+   1. Google Fonts
+   ==================== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap');
+
+/* ====================
+   2. Theme Variables & Global Styles
+   ==================== */
+:root {
+  /* Colors inspired by heritage and culture themes */
+  --saffron: #ff9933;
+  --maroon: #800000;
+  --sandstone: #d4a77e;
+  --dark-text: #333;
+  --light-text: #fcf8f3;
+  --bg-color: #fcf8f3;
+  --card-bg: #fff;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --error-red: #cc0000;
+
+  /* Fonts for a traditional yet modern feel */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans-serif: 'Lato', Arial, sans-serif;
+
+  /* Spacing system */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 48px;
+
+  /* Shadow styles */
+  --shadow-md: 0 4px 6px -1px var(--shadow-color), 0 2px 4px -1px var(--shadow-color);
+  --shadow-lg: 0 10px 15px -3px var(--shadow-color), 0 4px 6px -2px var(--shadow-color);
+}
+
+/* Base styles for the entire body */
+body {
+  font-family: var(--font-sans-serif);
+  color: var(--dark-text);
+  background-color: var(--bg-color);
+  margin: 0;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings with a serif font for elegance */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--maroon);
+  line-height: 1.2;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.5rem; }
+h3 { font-size: 2rem; }
+
+/* Link styling */
+a {
+  color: var(--saffron);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--maroon);
+}
+
+/* ====================
+   3. Layout and Utility Classes
+   ==================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.grid-2-col {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3-col {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text-center { text-align: center; }
+
+/* Buttons */
+.btn {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--saffron);
+  color: var(--light-text);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--maroon);
+  border: 2px solid var(--maroon);
+}
+
+.btn-danger {
+  background-color: var(--error-red);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Main content wrapper */
+main {
+  padding: var(--space-xl) 0;
+}
+
+/* ====================
+   4. Component-Specific Styling & Animations
+   ==================== */
+
+/* Header & Navigation */
+.header {
+  background-color: var(--sandstone);
+  padding: var(--space-md) 0;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo a {
+  font-size: 2rem;
+  color: var(--maroon);
+  transition: transform 0.3s ease;
+}
+
+.logo a:hover {
+  transform: rotate(-10deg);
+}
+
+.nav-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--space-md);
+}
+
+.nav-menu a {
+  font-weight: bold;
+  color: var(--maroon);
+}
+
+.nav-menu a:hover {
+  animation: pulse 0.5s ease-in-out;
+}
+
+/* Hero Banner */
+.hero-banner {
+  background: linear-gradient(135deg, var(--saffron), var(--maroon));
+  color: var(--light-text);
+  padding: var(--space-xl) 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://www.transparenttextures.com/patterns/brick-wall.png');
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* Card Component */
+.card {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  padding: var(--space-md);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  flex: 1;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--sandstone);
+  padding: var(--space-md) 0;
+  box-shadow: var(--shadow-md);
+  margin-top: var(--space-xl);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+/* ====================
+   5. Responsive Design
+   ==================== */
+.mobile-menu-icon {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--maroon);
+}
+
+.mobile-drawer {
+  background-color: var(--sandstone);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.mobile-drawer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer a {
+  padding: var(--space-md);
+  display: block;
+  font-weight: bold;
+}
+
+.mobile-drawer a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .hero-banner h1 {
+    font-size: 2rem;
+  }
+  .nav-menu, .lang-switcher {
+    display: none;
+  }
+  .mobile-menu-icon {
+    display: block;
+  }
+  .header-content {
+    flex-wrap: wrap;
+  }
+  .grid-2-col, .grid-3-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ====================
+   6. Admin Dashboard Specific Styles
+   ==================== */
+.admin-dashboard .card {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.admin-dashboard .card:nth-child(1) { animation-delay: 0.1s; }
+.admin-dashboard .card:nth-child(2) { animation-delay: 0.2s; }
+.admin-dashboard .card:nth-child(3) { animation-delay: 0.3s; }
+.admin-dashboard .card:nth-child(4) { animation-delay: 0.4s; }
+.admin-dashboard .card:nth-child(5) { animation-delay: 0.5s; }
+.admin-dashboard .card:nth-child(6) { animation-delay: 0.6s; }
+.admin-dashboard .card:nth-child(7) { animation-delay: 0.7s; }
+
+.emergency-alert-btn {
+    animation: pulsating-red 1.5s infinite;
+}
+
+@keyframes pulsating-red {
+    0% {
+        box-shadow: 0 0 0 0 rgba(204, 0, 0, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(204, 0, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(204, 0, 0, 0);
+    }
+}

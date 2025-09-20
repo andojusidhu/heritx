@@ -1,0 +1,5 @@
+[
+  { "id": 1, "lotName": "Lot A (Main)", "status": "Available", "availableSlots": 120 },
+  { "id": 2, "lotName": "Lot B (Shuttle)", "status": "Full", "availableSlots": 0 },
+  { "id": 3, "lotName": "Lot C (Overflow)", "status": "Available", "availableSlots": 50 }
+]
