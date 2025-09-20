@@ -1,0 +1,128 @@
+/*
+ * Updated CSS for the Pilgrimage App Homepage
+ * This section contains the new component-specific styling.
+ */
+
+/* ====================
+   1. Global Styles & Background
+   ==================== */
+body {
+    font-family: 'Lato', Arial, sans-serif;
+    color: var(--dark-text);
+    background-color: var(--bg-color); /* Fallback color */
+    margin: 0;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+
+    /* Heritage Theme Background Image */
+    background-image: url('https://images6.alphacoders.com/665/665410.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center center;
+    position: relative;
+    overflow-x: hidden;
+    animation: backgroundPan 60s linear infinite alternate;
+}
+
+/* Overlay for readability on body background */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(252, 248, 243, 0.7);
+    z-index: -1;
+}
+
+/* Ensure main content is above the overlay */
+.home-page {
+    position: relative;
+    z-index: 1;
+}
+
+/* ====================
+   2. Hero Banner
+   ==================== */
+.hero-banner {
+    background: linear-gradient(135deg, var(--saffron), var(--maroon));
+    color: var(--light-text);
+    padding: var(--space-xl) 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    /* Adding a subtle inner shadow to the hero banner */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.hero-banner h1, .hero-banner p {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/brick-wall.png');
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+/* ====================
+   3. Features & Cards
+   ==================== */
+.features-section {
+    padding: var(--space-xl) 0;
+}
+
+.features-section h2 {
+    margin-bottom: var(--space-xl);
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex: 1;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+.card:nth-child(6) { animation-delay: 0.6s; }
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-icon {
+    font-size: 2.5rem; /* Increased size for impact */
+    margin-bottom: var(--space-sm);
+    text-align: center;
+    display: block; /* Ensures icon is centered */
+}
+
+/* ====================
+   4. Animations
+   ==================== */
+@keyframes backgroundPan {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

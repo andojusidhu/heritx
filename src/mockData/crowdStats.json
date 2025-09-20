@@ -1,0 +1,10 @@
+{
+  "currentWaitTime": "15 min",
+  "densityLevel": "Medium",
+  "crowdForecast": "Steady",
+  "heatmapData": [
+    {"x": 10, "y": 20, "level": "Low"},
+    {"x": 50, "y": 70, "level": "High"},
+    {"x": 80, "y": 30, "level": "Medium"}
+  ]
+}
