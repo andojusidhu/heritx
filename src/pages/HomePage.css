@@ -126,3 +126,119 @@ body::before {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+  height: 500px; /* Or whatever height you want */
+}
+
+.image-slider-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.image-wrapper {
+  display: flex;
+  height: 100%;
+  transition: transform 1s ease-in-out; /* Smooth slide effect */
+}
+
+.slide-image {
+  flex-shrink: 0; /* Prevents images from shrinking */
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.content-overlay {
+  position: relative; /* Keep content on top of images */
+  z-index: 10;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+}
+
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+  height: 500px; /* Or whatever height you want */
+}
+
+.image-slider-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.image-wrapper {
+  display: flex;
+  height: 100%;
+  transition: transform 1s ease-in-out; /* Smooth slide effect */
+}
+
+.slide-image {
+  flex-shrink: 0; /* Prevents images from shrinking */
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.content-overlay {
+  position: relative; /* Keep content on top of images */
+  z-index: 10;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+}
+
+/* ------------------------------------------- */
+/* Responsive Styles for Mobile and Tablets */
+/* ------------------------------------------- */
+
+@media (max-width: 768px) {
+  .hero-banner {
+    height: 350px; /* Adjust height for smaller screens */
+  }
+
+  .content-overlay h1 {
+    font-size: 2rem; /* Make the title smaller on mobile */
+  }
+
+  .content-overlay p {
+    font-size: 1rem; /* Adjust subtitle font size */
+    padding: 0 15px; /* Add padding to prevent text from hitting the edges */
+  }
+
+  .content-overlay .btn {
+    padding: 10px 20px; /* Make the button smaller */
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-banner {
+    height: 250px; /* Even smaller height for small phones */
+  }
+
+  .content-overlay h1 {
+    font-size: 1.5rem;
+  }
+}
